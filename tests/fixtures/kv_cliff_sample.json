@@ -1,0 +1,9 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B",
+  "num_kv_heads": 4,
+  "points": [
+    {"tp": 2, "num_gpu_blocks": 12345, "block_size": 16, "kv_cache_tokens": 197520, "raw_log": "GPU KV cache size: 197,520 tokens"},
+    {"tp": 4, "num_gpu_blocks": 24980, "block_size": 16, "kv_cache_tokens": 399680, "raw_log": "GPU KV cache size: 399,680 tokens"},
+    {"tp": 8, "num_gpu_blocks": 25010, "block_size": 16, "kv_cache_tokens": 400160, "raw_log": "GPU KV cache size: 400,160 tokens"}
+  ]
+}
