@@ -4,3 +4,11 @@ numpy
 scikit-learn
 scipy
 openpyxl
+
+# mgpu_bench — conference talk demo build (Modal + chart generation)
+modal
+matplotlib
+
+# tf_parallelism_planner — Streamlit app
+streamlit
+plotly

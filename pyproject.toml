@@ -7,8 +7,12 @@ build-backend = "setuptools.build_meta"
 # Ensure you have a setup.py file in the root of your project.
 
 [project]
-name = "project_name"
+name = "tf_parallelism_planner"
 version = "0.1.0"
 authors = [
     {name = "Saradindu Sengupta"},
 ]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["tf_parallelism_planner"]
