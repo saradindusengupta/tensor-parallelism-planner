@@ -1,42 +1,69 @@
-# Project Name
+# Tensor Parallelism Planner
 
-Please run `Bootstrap Project` GitHub Action to bootstrap the project which will perform the following task
+Tools for measuring and predicting the cost of tensor-parallel LLM inference:
+where the latency floor sits on real NVLink hardware, where adding more GPUs
+stops helping decode latency, and where tensor parallelism silently
+replicates the KV cache instead of sharding it.
 
-- It defines the events that trigger the workflow, such as pushes or pull requests, and specifies the jobs and steps to be executed in response.
-- The workflow may include actions like checking out code, setting up environments, running tests, building artifacts, or deploying applications.
-- Each job runs in a fresh virtual environment and can be configured with specific runners, environment variables, and dependencies.
-- Customize this workflow to fit your project's CI/CD requirements.
+Two components:
 
-## Structure of the Repository
+- **`src/mgpu_bench/`** — a Modal-based benchmark suite that runs real
+  workloads on 8×H100 and produces measured data: an NCCL all-reduce
+  microbenchmark, a tensor-parallel-size latency/throughput sweep, and a KV
+  cache capacity sweep across TP settings.
+- **`src/tf_parallelism_planner/`** — an interactive Streamlit app that
+  predicts memory footprint, the KV-head replication ceiling, and
+  communication cost across TP settings for a given model/GPU/workload, with
+  optional calibration against the real measurements above.
 
-This repository uses `setuptool` to create packages and uses `toml` file for package configuration
+## Results
+
+Full writeup — methodology, metrics, and honest observations (including
+where measurements disagreed with predictions): **[`docs/overview-results.md`](docs/overview-results.md)**.
+
+Rendered charts: **[`figures/`](figures/)**
+
+| Chart                       | What it shows                                                                                |
+| --------------------------- | -------------------------------------------------------------------------------------------- |
+| `figures/d2_nccl.png`     | NCCL all-reduce latency vs message size — latency floor and bandwidth-bound regimes         |
+| `figures/d1_tp_sweep.png` | Per-output-token latency and throughput vs tensor-parallel size                              |
+| `figures/d3_kv_cliff.png` | KV cache capacity vs tensor-parallel size — the replication cliff past`TP > num_kv_heads` |
+
+Raw measured data backing these charts: `results/*.json`.
+
+## Quickstart
+
+```bash
+make install    # creates .venv with uv, installs project + test deps
+make tf-planner    # launches the Streamlit planner (no GPU required)
+make test       # runs the test suite
+make charts     # regenerates figures/*.png from results/*.json
+```
+
+Running the benchmark suite itself against real GPUs (not required to use
+the planner or view existing results) needs a Modal account with a payment
+method on file — see **[`SETUP.md`](SETUP.md)** for environment setup,
+run commands, and known gotchas.
+
+## Repository layout
 
 ```text
-├── Dockerfile               # The file to build a container using build a or docker container
-├── CONTRIBUTING.md          # Onboarding instructions for new contributors
-├── docs                     # Documentation site (PyDocs)
-├── .github                  # Github metadata for repository
-│   ├── release_message.sh   # A script to generate a release message
-│   ├── ISSUE_TEMPLATE       # Templates
-│   └── workflows            # The CI pipeline for Github Actions
-├── .gitignore               # A list of files to ignore when pushing to Github
-├── HISTORY.md               # Auto generated list of changes to the project
-├── LICENSE                  # The license for the project
-├── Makefile                 # A collection of utilities to manage the project
-├── MANIFEST.in              # A list of files to include in a package
-├── src/{project_name}       # The main python package for the project
-│   ├── __init__.py          # This tells Python that this is a package
-│   ├── info.py              # Project info [Author, version]
-├── data                     # Required data
-├── notebooks                # Jupyter Notebooks for the project
-├── config                   # Required configuration files
-├── README.md                # The main readme for the project
-├── requirements.txt         # List of requirements for the project
-├── requirements-test.txt    # List of requirements for testing and development
-├── pyproject.toml           # The file for installing and packaging the project
-└── tests                    # Unit tests for the project (add mote tests files here)
-    ├── data                 # Data and fixtures for pytest
-    ├── __init__.py          # This tells Python that this is a test package
-    ├── conftest.py          # Configuration, hooks and fixtures for pytest
-    └── test_base.py         # The base test case for the project
+src/
+├── mgpu_bench/               # Modal benchmark suite — demos.py (NCCL/TP-sweep/KV-cliff), charts.py
+└── tf_parallelism_planner/   # Streamlit planner — model.py, presets.py, calibration.py, charts.py, app.py
+docs/
+└── overview-results.md       # full results writeup
+figures/                      # rendered PNG charts
+results/                      # raw measurement JSON
+tests/                        # pytest suite for both components
+SETUP.md                      # mgpu_bench environment setup and run instructions
+Makefile                      # install / planner / test / charts targets
 ```
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## License
+
+See [`LICENSE`](LICENSE).

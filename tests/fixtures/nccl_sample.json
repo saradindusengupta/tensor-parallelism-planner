@@ -1,0 +1,210 @@
+{
+  "gpu": "H100:8",
+  "nccl_version": "2.23.4",
+  "runs": [
+    {
+      "label": "nvlink",
+      "env": {},
+      "points": [
+        {
+          "size_bytes": 1024,
+          "time_us": 12.34,
+          "busbw_gbps": 0.15
+        },
+        {
+          "size_bytes": 2048,
+          "time_us": 12.41,
+          "busbw_gbps": 0.29
+        },
+        {
+          "size_bytes": 4096,
+          "time_us": 12.5,
+          "busbw_gbps": 0.57
+        },
+        {
+          "size_bytes": 8192,
+          "time_us": 12.61,
+          "busbw_gbps": 1.14
+        },
+        {
+          "size_bytes": 16384,
+          "time_us": 12.78,
+          "busbw_gbps": 2.24
+        },
+        {
+          "size_bytes": 32768,
+          "time_us": 13.02,
+          "busbw_gbps": 4.4
+        },
+        {
+          "size_bytes": 65536,
+          "time_us": 13.55,
+          "busbw_gbps": 8.46
+        },
+        {
+          "size_bytes": 131072,
+          "time_us": 14.6,
+          "busbw_gbps": 15.71
+        },
+        {
+          "size_bytes": 262144,
+          "time_us": 16.8,
+          "busbw_gbps": 27.32
+        },
+        {
+          "size_bytes": 524288,
+          "time_us": 21.2,
+          "busbw_gbps": 43.28
+        },
+        {
+          "size_bytes": 1048576,
+          "time_us": 29.9,
+          "busbw_gbps": 61.37
+        },
+        {
+          "size_bytes": 2097152,
+          "time_us": 47.3,
+          "busbw_gbps": 77.6
+        },
+        {
+          "size_bytes": 4194304,
+          "time_us": 82.1,
+          "busbw_gbps": 89.41
+        },
+        {
+          "size_bytes": 8388608,
+          "time_us": 151.7,
+          "busbw_gbps": 96.78
+        },
+        {
+          "size_bytes": 16777216,
+          "time_us": 290.4,
+          "busbw_gbps": 101.13
+        },
+        {
+          "size_bytes": 33554432,
+          "time_us": 567.8,
+          "busbw_gbps": 103.43
+        },
+        {
+          "size_bytes": 67108864,
+          "time_us": 1122.3,
+          "busbw_gbps": 104.65
+        },
+        {
+          "size_bytes": 134217728,
+          "time_us": 2229.1,
+          "busbw_gbps": 105.36
+        },
+        {
+          "size_bytes": 268435456,
+          "time_us": 4440.5,
+          "busbw_gbps": 105.79
+        }
+      ]
+    },
+    {
+      "label": "p2p_disabled",
+      "env": {
+        "NCCL_P2P_DISABLE": "1"
+      },
+      "points": [
+        {
+          "size_bytes": 1024,
+          "time_us": 12.34,
+          "busbw_gbps": 0.15
+        },
+        {
+          "size_bytes": 2048,
+          "time_us": 12.41,
+          "busbw_gbps": 0.29
+        },
+        {
+          "size_bytes": 4096,
+          "time_us": 12.5,
+          "busbw_gbps": 0.57
+        },
+        {
+          "size_bytes": 8192,
+          "time_us": 12.61,
+          "busbw_gbps": 1.14
+        },
+        {
+          "size_bytes": 16384,
+          "time_us": 12.78,
+          "busbw_gbps": 2.24
+        },
+        {
+          "size_bytes": 32768,
+          "time_us": 13.02,
+          "busbw_gbps": 4.4
+        },
+        {
+          "size_bytes": 65536,
+          "time_us": 13.55,
+          "busbw_gbps": 8.46
+        },
+        {
+          "size_bytes": 131072,
+          "time_us": 14.6,
+          "busbw_gbps": 15.71
+        },
+        {
+          "size_bytes": 262144,
+          "time_us": 16.8,
+          "busbw_gbps": 27.32
+        },
+        {
+          "size_bytes": 524288,
+          "time_us": 21.2,
+          "busbw_gbps": 43.28
+        },
+        {
+          "size_bytes": 1048576,
+          "time_us": 30.19,
+          "busbw_gbps": 60.78
+        },
+        {
+          "size_bytes": 2097152,
+          "time_us": 48.22,
+          "busbw_gbps": 76.11
+        },
+        {
+          "size_bytes": 4194304,
+          "time_us": 85.31,
+          "busbw_gbps": 86.05
+        },
+        {
+          "size_bytes": 8388608,
+          "time_us": 163.55,
+          "busbw_gbps": 89.77
+        },
+        {
+          "size_bytes": 16777216,
+          "time_us": 335.77,
+          "busbw_gbps": 87.46
+        },
+        {
+          "size_bytes": 33554432,
+          "time_us": 745.24,
+          "busbw_gbps": 78.8
+        },
+        {
+          "size_bytes": 67108864,
+          "time_us": 1823.74,
+          "busbw_gbps": 64.4
+        },
+        {
+          "size_bytes": 134217728,
+          "time_us": 5015.47,
+          "busbw_gbps": 46.83
+        },
+        {
+          "size_bytes": 268435456,
+          "time_us": 15541.75,
+          "busbw_gbps": 30.23
+        }
+      ]
+    }
+  ]
+}

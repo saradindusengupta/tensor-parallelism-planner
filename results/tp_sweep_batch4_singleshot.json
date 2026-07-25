@@ -1,0 +1,42 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "num_layers": 36,
+  "num_kv_heads": 8,
+  "hidden_size": 4096,
+  "vllm_version": "0.11.0",
+  "config": {
+    "batch_size": 4,
+    "input_len": 512,
+    "output_len": 256
+  },
+  "points": [
+    {
+      "tp": 1,
+      "load_s": 97.44060334699999,
+      "total_s": 2.049500725999991,
+      "per_output_token_ms": 8.005862210937465,
+      "output_tok_per_s": 499.6338801004184
+    },
+    {
+      "tp": 2,
+      "load_s": 129.681857945,
+      "total_s": 1.4413970699999936,
+      "per_output_token_ms": 5.630457304687475,
+      "output_tok_per_s": 710.4218686943804
+    },
+    {
+      "tp": 4,
+      "load_s": 164.53370194400003,
+      "total_s": 1.1787331009999775,
+      "per_output_token_ms": 4.604426175781162,
+      "output_tok_per_s": 868.7293155094145
+    },
+    {
+      "tp": 8,
+      "load_s": 205.070035341,
+      "total_s": 1.12790243500001,
+      "per_output_token_ms": 4.405868886718789,
+      "output_tok_per_s": 907.8799444208939
+    }
+  ]
+}
