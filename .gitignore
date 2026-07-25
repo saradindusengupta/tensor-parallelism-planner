@@ -135,5 +135,6 @@ dmypy.json
 # MacOS Specific
 .DS_Store
 
-Claude Plan
+# Claude Plan
 docs/plans/
+figures/deck/
